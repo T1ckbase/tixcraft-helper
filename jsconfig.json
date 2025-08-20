@@ -1,7 +1,8 @@
 {
-    "typeAcquisition": {
-        "include": [
-            "chrome"
-        ]
-    }
+  "typeAcquisition": {
+    "include": ["chrome"]
+  },
+  "compilerOptions": {
+    "target": "ESNext"
+  }
 }
