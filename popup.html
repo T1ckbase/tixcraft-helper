@@ -5,53 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>設定</title>
-    <!-- <link rel="stylesheet" href="css/pico.min.css"> -->
-    <!-- <link rel="stylesheet" href="css/popup.css"> -->
-    <style>
-      body {
-        margin: 0;
-        padding: 0.75rem;
-        font-size: 1em;
-        white-space: nowrap;
-      }
-
-      input[type='checkbox' i] {
-        accent-color: light-dark(oklch(0.75 0.1275 280), oklch(0.5 0.1275 280));
-      }
-
-      .toggle-checkbox {
-        display: none;
-      }
-
-      .toggle-button {
-        display: inline-block;
-        padding: 0.25rem 1.25rem;
-        color: light-dark(black, white);
-        background-color: light-dark(oklch(0.78 0.1275 155), oklch(0.55 0.1275 155));
-        border-radius: 0.25rem;
-        cursor: pointer;
-        user-select: none;
-        text-align: center;
-        &:hover {
-          background-color: light-dark(oklch(0.83 0.1275 155), oklch(0.5 0.1275 155));
-        }
-      }
-
-      .toggle-checkbox:checked + .toggle-button {
-        background-color: light-dark(oklch(0.78 0.1275 30), oklch(0.55 0.1275 30));
-        &:hover {
-          background-color: light-dark(oklch(0.83 0.1275 30), oklch(0.5 0.1275 30));
-        }
-      }
-
-      .toggle-button::before {
-        content: '開始';
-      }
-
-      .toggle-checkbox:checked + .toggle-button::before {
-        content: '停止';
-      }
-    </style>
+    <link rel="stylesheet" href="css/popup.css">
     <script src="js/popup.js" defer></script>
   </head>
 
