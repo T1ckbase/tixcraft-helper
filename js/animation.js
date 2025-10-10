@@ -1,9 +1,5 @@
-// window.addEventListener('pagereveal', (ev) => {
-//     document.title = '🟢 Captcha Solver';
-// });
-
-// fps boost
-// https://github.com/brian-girko/always-active/blob/master/v3/data/inject/main.js#L140
+// Prevent requestAnimationFrame from being throttled or paused when the tab is inactive
+// https://github.com/brian-girko/always-active/blob/529122e8cd14ac8046b6796242f37831e523a087/v3/data/inject/main.js#L179
 window.requestAnimationFrame = new Proxy(window.requestAnimationFrame, {
   apply(target, self, args) {
     const id = setTimeout(function () {

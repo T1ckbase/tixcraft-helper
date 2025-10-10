@@ -3,7 +3,7 @@
   "manifest_version": 3,
   "name": "tixcraft helper",
   "description": "test",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "minimum_chrome_version": "129.0",
   "icons": {
     "16": "img/shushing16.png",
@@ -21,27 +21,16 @@
   },
   "content_scripts": [
     {
-      "js": ["js/detail.js"],
-      "matches": ["*://tixcraft.com/activity/detail/*"],
-      "run_at": "document_end"
-    },
-    {
-      "js": ["js/ticket.js"],
-      "matches": ["*://tixcraft.com/ticket/ticket/*"],
-      "run_at": "document_start"
-    },
-    {
       "js": ["js/animation.js"],
       "matches": ["*://translate.google.com/*"],
-      "include_globs": ["*#captchaSolver*"],
+      "include_globs": ["*#ocr*"],
       "run_at": "document_start",
       "world": "MAIN"
     },
     {
-      "js": ["js/captcha-solver.js"],
-      "css": ["css/captcha-solver.css"],
+      "js": ["js/ocr.js"],
       "matches": ["*://translate.google.com/*"],
-      "include_globs": ["*#captchaSolver*"],
+      "include_globs": ["*#ocr*"],
       "run_at": "document_end"
     }
   ]

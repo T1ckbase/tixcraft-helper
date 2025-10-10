@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "module": "esnext",
+    "types": ["./global.d.ts"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "dom.asynciterable",
+      "esnext"
+    ],
+    "strict": true
+  },
+  "fmt": {
+    "indentWidth": 2,
+    "lineWidth": 160,
+    "proseWrap": "preserve",
+    "semiColons": true,
+    "singleQuote": true,
+    "useTabs": false
+  },
+  "lint": {
+    "rules": {
+      // "tags": []
+      "exclude": ["no-window", "no-window-prefix"]
+    }
+  },
+  "imports": {
+    "@types/chrome": "npm:@types/chrome@latest"
+  },
+  "lock": false
+}

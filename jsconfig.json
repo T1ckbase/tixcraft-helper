@@ -1,8 +1,16 @@
 {
   "typeAcquisition": {
-    "include": ["chrome"]
+    "include": [
+      "chrome"
+    ]
   },
   "compilerOptions": {
-    "target": "ESNext"
+    "target": "ESNext",
+    "module": "ESNext",
+    "lib": [
+      "ESNext",
+      "DOM"
+    ],
+    "strict": true
   }
 }

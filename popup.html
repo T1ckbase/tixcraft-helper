@@ -1,33 +1,98 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Settings</title>
-  <link rel="stylesheet" href="css/pico.min.css">
-  <link rel="stylesheet" href="css/popup.css">
-  <script src="js/popup.js" defer></script>
-</head>
-<body>
-  <main class="container">
-    <!-- <h1>Tixcraft Helper</h1> -->
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>設定</title>
+    <!-- <link rel="stylesheet" href="css/pico.min.css"> -->
+    <!-- <link rel="stylesheet" href="css/popup.css"> -->
+    <style>
+      body {
+        margin: 0;
+        padding: 0.75rem;
+        font-size: 1em;
+        white-space: nowrap;
+      }
 
-    <h2>Settings</h2>
-    <form>
-      <fieldset>
-        <!-- <legend>Ticket</legend> -->
-        <label for="auto-check-terms">
-          <input id="auto-check-terms" type="checkbox" role="switch" checked />
-          自動勾選同意會員服務條款
-        </label>
-        <label for="auto-solve-captcha">
-          <input id="auto-solve-captcha" type="checkbox" role="switch" checked />
-          自動填入驗證碼
-        </label>
-      </fieldset>
-    </form>
-    <button id="create-captcha-solver">啟動 Captcha solver</button>
+      input[type='checkbox' i] {
+        accent-color: light-dark(oklch(0.75 0.1275 280), oklch(0.5 0.1275 280));
+      }
 
-  </main>
-</body>
+      .toggle-checkbox {
+        display: none;
+      }
+
+      .toggle-button {
+        display: inline-block;
+        padding: 0.25rem 1.25rem;
+        color: light-dark(black, white);
+        background-color: light-dark(oklch(0.78 0.1275 155), oklch(0.55 0.1275 155));
+        border-radius: 0.25rem;
+        cursor: pointer;
+        user-select: none;
+        text-align: center;
+        &:hover {
+          background-color: light-dark(oklch(0.83 0.1275 155), oklch(0.5 0.1275 155));
+        }
+      }
+
+      .toggle-checkbox:checked + .toggle-button {
+        background-color: light-dark(oklch(0.78 0.1275 30), oklch(0.55 0.1275 30));
+        &:hover {
+          background-color: light-dark(oklch(0.83 0.1275 30), oklch(0.5 0.1275 30));
+        }
+      }
+
+      .toggle-button::before {
+        content: '開始';
+      }
+
+      .toggle-checkbox:checked + .toggle-button::before {
+        content: '停止';
+      }
+    </style>
+    <script src="js/popup.js" defer></script>
+  </head>
+
+  <body>
+    <main>
+      <!-- <h1>Tixcraft Helper</h1> -->
+      <!-- <p>檢查更新?</p> -->
+
+      <h2>Settings</h2>
+      <form>
+        <fieldset>
+          <legend>選擇區域</legend>
+        </fieldset>
+        <fieldset>
+          <legend>選擇張數</legend>
+          <div>
+            <label for="ticketQuantity">門票張數</label>
+            <select id="ticketQuantity" name="ticketQuantity">
+              <option value="0" selected>手動選擇</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+          <div>
+            <input id="autoSolveCaptcha" name="autoSolveCaptcha" type="checkbox" role="switch" checked />
+            <label for="autoSolveCaptcha">自動填入驗證碼</label>
+            <!-- <small><a>ⓘ</a></small> -->
+          </div>
+          <div>
+            <input id="autoCheckTerms" name="autoCheckTerms" type="checkbox" role="switch" checked />
+            <label for="autoCheckTerms">自動勾選同意會員服務條款</label>
+          </div>
+        </fieldset>
+      </form>
+      <hr>
+      <label>
+        <input id="toggle-checkbox" type="checkbox" class="toggle-checkbox">
+        <span class="toggle-button"></span>
+      </label>
+    </main>
+  </body>
 </html>
