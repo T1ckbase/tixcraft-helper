@@ -20,7 +20,7 @@
   document.addEventListener('DOMContentLoaded', async () => {
     if (Number(settings.ticketQuantity) > 0) {
       /** @type {HTMLSelectElement | null} */
-      const select = document.querySelector('#ticketPriceList select');
+      const select = document.querySelector('#ticketPriceList select'); // TODO: 可能有多個
       if (select) {
         select.value = settings.ticketQuantity;
         select.dispatchEvent(new Event('change', { bubbles: true, cancelable: true }));
