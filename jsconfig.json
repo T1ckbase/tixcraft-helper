@@ -1,0 +1,9 @@
+{
+  "$schema": "https://www.schemastore.org/jsconfig.json",
+  "compilerOptions": {
+    "target": "esnext"
+  },
+  "typeAcquisition": {
+    "include": ["chrome"]
+  }
+}

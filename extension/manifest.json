@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/chrome-manifest.json",
+  "manifest_version": 3,
+  "name": "Tixcraft Helper",
+  "version": "0.3.0",
+  "description": "Tixcraft Helper",
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://tixcraft.com/ticket/ticket/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
