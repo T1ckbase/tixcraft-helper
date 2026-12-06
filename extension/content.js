@@ -90,5 +90,8 @@
   const agreeInput = document.querySelector('input#TicketForm_agree');
   if (agreeInput instanceof HTMLInputElement) {
     agreeInput.checked = true;
+    agreeInput.addEventListener('change', function () {
+      this.checked = true;
+    });
   }
 })();
